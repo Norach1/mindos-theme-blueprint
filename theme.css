@@ -1,0 +1,149 @@
+/*
+ * Blueprint: white lines on drafting blue; blue ink on graph paper by day.
+ *
+ * Colors come from the documented variables. The rules at the end draw the
+ * grid and dimension lines; they use class names and data attributes MindOs
+ * may change, and the theme stays readable without them.
+ */
+
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+  --grid-line: rgb(190 222 255 / 0.07);
+  --grid-line-strong: rgb(190 222 255 / 0.14);
+
+  --base-canvas: #08284d;
+  --base-surface: #0c3361;
+  --base-panel: #0a2d56;
+  --base-panel-soft: #103a6b;
+  --base-panel-strong: #184a82;
+  --base-editor: #0b315d;
+
+  --app-text: #eaf4ff;
+  --muted-text: #a9c8e8;
+  --app-border: #3f73ab;
+  --app-accent: #ffd65c;
+  --danger: #ffaaa0;
+  --success: #9be8b8;
+  --warning: #ffd65c;
+
+  --editor-text: #eef6ff;
+  --editor-muted: #adcbe9;
+  --editor-code: #092a50;
+  --editor-code-border: #3f73ab;
+
+  --code-header: #0d3665;
+  --code-gutter: #9dbbdb;
+  --code-kw: #ffd65c;
+  --code-str: #a9efc2;
+  --code-num: #ffbe8a;
+  --code-comment: #9dbbdb;
+  --code-fn: #a5dcff;
+  --code-type: #f3e3a8;
+  --code-attr: #8fe9ea;
+  --code-punc: #bcd6f0;
+  --code-var: #ffb9c0;
+  --code-meta: #c9d2ff;
+
+  --now-indicator: #ff8f7d;
+  --backdrop: rgba(3, 18, 38, 0.66);
+}
+
+:root[data-scheme='light'] {
+  color-scheme: light;
+  --grid-line: rgb(35 100 175 / 0.08);
+  --grid-line-strong: rgb(35 100 175 / 0.17);
+
+  --base-canvas: #dfe8f2;
+  --base-surface: #f7fafd;
+  --base-panel: #edf3f9;
+  --base-panel-soft: #e1eaf4;
+  --base-panel-strong: #cfdded;
+  --base-editor: #fcfdff;
+
+  --app-text: #12335a;
+  --muted-text: #45617f;
+  --app-border: #9db9d6;
+  --app-accent: #1a56a3;
+  --danger: #a82a22;
+  --success: #14603f;
+  --warning: #774900;
+
+  --editor-text: #12335a;
+  --editor-muted: #45617d;
+  --editor-code: #eef4fa;
+  --editor-code-border: #b3cae1;
+
+  --code-header: #dfe9f4;
+  --code-gutter: #4f6a86;
+  --code-kw: #a82a22;
+  --code-str: #14603f;
+  --code-num: #7d4500;
+  --code-comment: #4f6a86;
+  --code-fn: #1a56a3;
+  --code-type: #67500a;
+  --code-attr: #0a5e6e;
+  --code-punc: #38546f;
+  --code-var: #93305c;
+  --code-meta: #4a43a8;
+
+  --now-indicator: #c4342a;
+}
+
+:root[data-scheme] {
+  --radius-scale: 0;
+  --shadow-1: none;
+  --shadow-2: none;
+}
+
+/* ------------------------------------------------------------ The drawing */
+
+/* Graph paper: a line every 24px, a stronger one every 120px. It moves with
+   the text, like the sheet it is printed on. */
+[data-style-id='noteViewer.page'] > .note-scroll {
+  background-image:
+    linear-gradient(var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line-strong) 1px, transparent 1px),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-attachment: local;
+}
+
+/* The theme's own font, in place of the one chosen in Settings. */
+:root[data-scheme] :is([data-style-id='noteViewer.title'], [data-block-type^='heading'], .shell-section-label) {
+  font-family: 'Bahnschrift', 'DIN Alternate', 'Segoe UI Variable', system-ui, sans-serif;
+  font-stretch: 80%;
+}
+
+.shell-section-label {
+  letter-spacing: 0.18em;
+}
+
+[data-style-id='noteViewer.title'] {
+  font-weight: 350;
+  letter-spacing: 0.01em;
+}
+
+/* Level 1 and 2 headings sit on a dimension line with end ticks. */
+[data-block-type='heading1'] > div:last-child,
+[data-block-type='heading2'] > div:last-child {
+  padding-bottom: 0.35em;
+  background:
+    linear-gradient(var(--editor-muted), var(--editor-muted)) 0 100% / 1px 9px no-repeat,
+    linear-gradient(var(--editor-muted), var(--editor-muted)) 100% 100% / 1px 9px no-repeat,
+    linear-gradient(var(--editor-muted), var(--editor-muted)) 0 calc(100% - 4px) / 100% 1px no-repeat;
+}
+
+[data-inline-tag] {
+  border-style: dashed;
+  background: none;
+}
+
+.shell-row[data-active='true'] {
+  outline: 1px dashed color-mix(in srgb, var(--app-accent) 75%, transparent);
+  outline-offset: -1px;
+}

@@ -1,0 +1,10 @@
+{
+  "id": "blueprint",
+  "name": "Blueprint",
+  "version": "1.0.0",
+  "author": "Norach1",
+  "minAppVersion": "0.3.0",
+  "authorUrl": "https://github.com/Norach1",
+  "description": "White lines on drafting blue, over a measured grid. By day, blue ink on graph paper.",
+  "modes": ["dark", "light"]
+}
